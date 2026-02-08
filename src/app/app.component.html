@@ -1,0 +1,24 @@
+<header>
+  <h1>🚍 SmartBus Conductor</h1>
+  <div class="nav-tabs">
+    <button 
+      class="nav-btn" 
+      [class.active]="activeTab === 'booking'"
+      (click)="setActiveTab('booking')"
+    >
+      Manage Bookings
+    </button>
+    <button 
+      class="nav-btn" 
+      [class.active]="activeTab === 'conductor'"
+      (click)="setActiveTab('conductor')"
+    >
+      Boarding List
+    </button>
+  </div>
+</header>
+
+<main>
+  <app-booking-screen *ngIf="activeTab === 'booking'"></app-booking-screen>
+  <app-conductor-screen *ngIf="activeTab === 'conductor'"></app-conductor-screen>
+</main>
